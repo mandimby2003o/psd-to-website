@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Axit Template</title>
+    <link rel="stylesheet" href="assets\css\style.css">
+    <script src="assets/js/jquery.js"></script>
+</head>
+<body>
+<header >
+    <div class="header">
+        <div class="logo">AX<span class="highlight">IT</span></div>
+        <button class="menu-toggle">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </button>
+        <nav class="nav">
+            <a class="menu" href="#">Features</a>
+            <a class="menu" href="#">About</a>
+            <a class="menu" href="#">Pricing</a>
+            <a class="menu" href="#">Reviews</a>
+            <a class="menu" href="#">Contact</a>
+        </nav>
+    </div>
+    <div class="container">
+        <div class="slide"><img src="assets\images\fond.png" alt="Background image" class="background-image"></div>
+        <div class="slide"><img src="assets\images\fond.png" alt="Background image" class="background-image"></div>
+        <div class="slide"><img src="assets\images\fond.png" alt="Background image" class="background-image"></div>
+        <div class="content">
+            <h1>AX<span class="highlight">IT</span></h1>
+            <h2>Lorem ipsum dolor sit, amet consectetur adipisicing elit.</h2>
+            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Ex, veritatis? adipisicing elit. Ex, veritatis?</p>
+            <button class="download-button">Download</button>
+        </div>
+    </div>
+</header>
+<main>
+    <div class="tab-section">
+        <div class="tabs">
+            <button class="tab active">TAB 1</button>
+            <button class="tab">TAB 2</button>
+            <button class="tab">TAB 3</button>
+        </div>
+        <div class="content">
+            <h2>Lorem ipsum dolor sit amet.</h2>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Illum, fugit!
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Alias, ducimus.
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Impedit, iste!
+                Lorem ipsum dolor sit amet consectetur adipisicing elit. Aut, facilis!
+            </p>
+            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Reprehenderit, illo!
+                Lorem, ipsum dolor sit amet consectetur adipisicing elit. Ullam, modi.
+            </p>
+            <button class="download-button">Download</button>
+        </div>
+        <div class="image-container">
+            <img src="assets\images\city.png" alt="CityScape" class="city-image">
+        </div>
+    </div>
+<section class="sub-list-section">
+    <div class="image-container">
+    <img src="assets\images\house.png" alt="">
+    </div>
+    <div class="content">
+        <h2>Lorem, ipsum dolor.</h2>
+        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Accusamus, maiores.
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Tenetur, ratione.
+        </p>
+        <div class="list-item">
+            <span class="icon"><img src="assets\images\icone.png" alt=""></span>
+            <div>
+                <h3>Title</h3>
+                <p>Lorem ipsum dolor sit amet.
+                    Lorem ipsum dolor sit amet.
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Explicabo, dolorum!
+                </p>
+            </div>
+        </div>
+        <div class="list-item">
+            <span class="icon"><img src="assets\images\icone1.png" alt=""></span>
+            <div>
+                <h3>Title</h3>
+                <p>Lorem ipsum dolor sit amet.
+                    Lorem ipsum dolor sit amet.
+                    Lorem ipsum dolor sit amet.
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Cumque, odio.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="awesome-section">
+    <h2 class="awesome-title">WHY IT IS AWESOME</h2>
+    <div class="awesome-underline"></div>
+    <div class="awesome-features">
+        <div class="feature-item">
+            <div class="feature-icon"><img src="assets\images\f1.png" alt=""></div>
+            <h3 class="feature-title">Design Design</h3>
+            <p class="feature-description">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Obcaecati totam nemo autem.</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon"><img src="assets\images\f2.png" alt=""></div>
+            <h3 class="feature-title">Design Design</h3>
+            <p class="feature-description">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Obcaecati totam nemo autem.</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon"><img src="assets\images\f3.png" alt=""></div>
+            <h3 class="feature-title">Design Design</h3>
+            <p class="feature-description">Lorem ipsum dolor sit, amet consectetur adipisicing elit. Obcaecati totam nemo autem.</p>
+        </div>
+    </div>
+</section>
+</main>
+<footer class="footer">
+    <div class="social">
+        <a href="#" class="icon"><img src="assets\images\icons.png" alt=""></a>
+    </div>
+    <div class="copy">
+        &copy; 2015 Axure Themes
+    </div>
+</footer>
+</body>
+<script>
+    function afficherTexte() {
+        $('.highlight').hide();
+        $('.logo').show(); 
+        setTimeout(function() {
+            $('.highlight').fadeIn(); 
+            setTimeout(function() {
+                $('.highlight').fadeOut(); 
+                afficherTexte();
+            }, 800);
+        }, 1500);
+    }
+    $(document).ready(function(){
+        $('.menu-toggle').on('click',function(){
+            $(this).toggleClass('active');
+            $('.nav').toggleClass('active');
+        });
+        let currentIndex = 0;
+        const slides = $('.slide');
+        const slideCount = slides.length;
+        const slideInterval = 3000;
+        function showSlide(index) {
+            slides.hide(); 
+            slides.eq(index).fadeIn(); 
+        }
+        showSlide(currentIndex);
+        setInterval(function() {
+            currentIndex = (currentIndex + 1) % slideCount;
+            showSlide(currentIndex);
+        }, slideInterval);
+        afficherTexte();
+    });
+</script>
+
+</html>
